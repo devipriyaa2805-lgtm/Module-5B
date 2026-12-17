@@ -1,12 +1,10 @@
 # Pandas Program: Join Two DataFrames Along Rows
 
-## 🎯 AIM
+## 🎯 Aim
 
 To write a Python program using Pandas to **join two DataFrames along rows** (row-wise concatenation) and assign all data to a new DataFrame.
 
----
-
-## 🧠 ALGORITHM
+## 🧠 Algorithm
 
 1. **Import Libraries**: Import the `pandas` library.
 2. **Create First DataFrame**: Use a dictionary to create `student_data1`.
@@ -14,45 +12,38 @@ To write a Python program using Pandas to **join two DataFrames along rows** (ro
 4. **Concatenate DataFrames**: Use `pd.concat()` with `axis=0` to concatenate both DataFrames row-wise.
 5. **Display Result**: Print the new combined DataFrame.
 
----
-
 ## 💻 Program
+    import pandas as pd
 
-import pandas as pd
+    student_data1 = {
+        'student_id': ['S1', 'S2', 'S3', 'S4'],
+        'name': ['Danni', 'Ravi', 'Vicky', 'Sachi'],
+        'marks': [200, 210, 190, 222]
+    }
 
-# Create the first DataFrame
-student_data1 = {
-    'Name': ['Arun', 'Bala', 'Charan'],
-    'Age': [20, 21, 19],
-    'Marks': [85, 90, 88]
-}
+    student_data2 = {
+        'student_id': ['S5', 'S6', 'S7', 'S8'],
+        'name': ['Ice', 'Rini', 'John', 'Mike'],
+        'marks': [199, 201, 205, 198]
+    }
 
-df1 = pd.DataFrame(student_data1)
+    df1 = pd.DataFrame(student_data1)
+    df2 = pd.DataFrame(student_data2)
 
-# Create the second DataFrame
-student_data2 = {
-    'Name': ['Deepa', 'Ezhil', 'Farah'],
-    'Age': [20, 19, 21],
-    'Marks': [92, 87, 95]
-}
+    new_df = pd.concat([df1, df2], axis=0)
 
-df2 = pd.DataFrame(student_data2)
+    print(new_df)
 
-# Join two DataFrames row-wise
-new_df = pd.concat([df1, df2], axis=0, ignore_index=True)
+## 📤 Output
+      student_id   name  marks
+    0         S1  Danni    200
+    1         S2   Ravi    210
+    2         S3  Vicky    190
+    3         S4  Sachi    222
+    0         S5    Ice    199
+    1         S6   Rini    201
+    2         S7   John    205
+    3         S8   Mike    198
 
-# Display the combined DataFrame
-print(new_df)
-
-## Output
-
-     Name  Age  Marks
-0    Arun   20     85
-1    Bala   21     90
-2  Charan   19     88
-3   Deepa   20     92
-4   Ezhil   19     87
-5   Farah   21     95
-
-## Result
-Thus, the Python program using Pandas to join two DataFrames along rows using pd.concat() with axis=0 was executed successfully, and the combined data was stored in a new DataFrame named new_df.
+## ✅ Result
+Thus, the Pandas program to join two DataFrames row-wise using `pd.concat()` was executed successfully.
